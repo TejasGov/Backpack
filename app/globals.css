@@ -1,0 +1,244 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Backpack Brain - Neo-Brutalist Design System */
+:root {
+  /* Core Colors - Sharp, high contrast */
+  --background: #f3f4f6;
+  --foreground: #000000;
+  
+  /* Surface Colors */
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  
+  /* Primary - Lime accent */
+  --primary: #bef264;
+  --primary-foreground: #000000;
+  
+  /* Secondary */
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
+  
+  /* Muted */
+  --muted: #e5e7eb;
+  --muted-foreground: #6b7280;
+  
+  /* Accent - Orange */
+  --accent: #fdba74;
+  --accent-foreground: #000000;
+  
+  /* Destructive - Rose/Red */
+  --destructive: #fca5a5;
+  --destructive-foreground: #000000;
+  
+  /* Success - Green */
+  --success: #bbf7d0;
+  --success-foreground: #000000;
+  
+  /* Warning - Yellow */
+  --warning: #fde047;
+  --warning-foreground: #000000;
+  
+  /* Borders & Inputs - Black borders */
+  --border: #000000;
+  --input: #ffffff;
+  --ring: #000000;
+  
+  /* Neo-brutalist colors */
+  --neo-lime: #bef264;
+  --neo-cyan: #67e8f9;
+  --neo-rose: #fca5a5;
+  --neo-yellow: #fde047;
+  --neo-purple: #c4b5fd;
+  --neo-blue: #bfdbfe;
+  --neo-orange: #fdba74;
+  --neo-green: #bbf7d0;
+  
+  /* Charts */
+  --chart-1: #bef264;
+  --chart-2: #67e8f9;
+  --chart-3: #fca5a5;
+  --chart-4: #fde047;
+  --chart-5: #c4b5fd;
+  
+  /* Radius - Sharp edges */
+  --radius: 0px;
+  
+  /* Child Colors */
+  --child-1: #bfdbfe;
+  --child-2: #bbf7d0;
+  --child-3: #fdba74;
+  --child-4: #c4b5fd;
+  --child-5: #fda4af;
+  --child-6: #67e8f9;
+}
+
+.dark {
+  --background: #111111;
+  --foreground: #ffffff;
+  
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  
+  --primary: #bef264;
+  --primary-foreground: #000000;
+  
+  --secondary: #2a2a2a;
+  --secondary-foreground: #ffffff;
+  
+  --muted: #2a2a2a;
+  --muted-foreground: #9ca3af;
+  
+  --accent: #fdba74;
+  --accent-foreground: #000000;
+  
+  --destructive: #fca5a5;
+  --destructive-foreground: #000000;
+  
+  --success: #bbf7d0;
+  --success-foreground: #000000;
+  
+  --warning: #fde047;
+  --warning-foreground: #000000;
+  
+  --border: #ffffff;
+  --input: #2a2a2a;
+  --ring: #ffffff;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Geist', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-neo-lime: var(--neo-lime);
+  --color-neo-cyan: var(--neo-cyan);
+  --color-neo-rose: var(--neo-rose);
+  --color-neo-yellow: var(--neo-yellow);
+  --color-neo-purple: var(--neo-purple);
+  --color-neo-blue: var(--neo-blue);
+  --color-neo-orange: var(--neo-orange);
+  --color-neo-green: var(--neo-green);
+  --color-child-1: var(--child-1);
+  --color-child-2: var(--child-2);
+  --color-child-3: var(--child-3);
+  --color-child-4: var(--child-4);
+  --color-child-5: var(--child-5);
+  --color-child-6: var(--child-6);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  /* Selection color - lime */
+  ::selection {
+    background-color: #bef264;
+    color: #000000;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Focus styles for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Neo-brutalist utility classes */
+@layer utilities {
+  .neo-shadow {
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+  
+  .neo-shadow-sm {
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+  }
+  
+  .neo-shadow-lg {
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+  }
+  
+  .neo-shadow-hover:hover {
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+    transform: translate(-2px, -2px);
+  }
+  
+  .neo-active:active {
+    box-shadow: none !important;
+    transform: translate(4px, 4px) !important;
+  }
+  
+  .neo-border {
+    border: 2px solid #000000;
+  }
+  
+  .neo-border-3 {
+    border: 3px solid #000000;
+  }
+}
+
+/* PWA safe area support */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
